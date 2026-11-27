@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  name            String
+  passwordHash    String
+  targetRole      String           @default("Software Engineer (SDE-1)")
+  xpPoints        Int              @default(0)
+  mcqStreak       Int              @default(0)
+  createdAt       DateTime         @default(now())
+
+  sessions        Session[]
+  resumes         Resume[]
+  atsScans        AtsScan[]
+  interviews      Interview[]
+  codeSubmissions CodeSubmission[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Resume {
+  id         String      @id @default(cuid())
+  userId     String
+  fileName   String
+  parsedText String      @db.Text
+  createdAt  DateTime    @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  atsScans   AtsScan[]
+  interviews Interview[]
+
+  @@index([userId, createdAt])
+}
+
+model AtsScan {
+  id                   String      @id @default(cuid())
+  userId               String
+  resumeId             String
+  jobTitle             String
+  jobDescription       String      @db.Text
+  atsScore             Int
+  impactScore          Int
+  verdict              String
+  tone                 String      @default("coach")
+  missingKeywords      String[]
+  lackingAreas         Json
+  recommendedAdditions Json
+  analysisJson         Json
+  createdAt            DateTime    @default(now())
+
+  user                 User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume               Resume      @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  interviews           Interview[]
+
+  @@index([userId, createdAt])
+  @@index([resumeId])
+}
+
+model Interview {
+  id            String             @id @default(cuid())
+  userId        String
+  resumeId      String?
+  atsScanId     String?
+  difficulty    String             @default("Intermediate")
+  status        String             @default("active")
+  overallScore  Int?
+  analyticsJson Json?
+  createdAt     DateTime           @default(now())
+
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume        Resume?            @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  atsScan       AtsScan?           @relation(fields: [atsScanId], references: [id], onDelete: SetNull)
+  messages      InterviewMessage[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model InterviewMessage {
+  id          String    @id @default(cuid())
+  interviewId String
+  role        String
+  content     String    @db.Text
+  codeSnippet String?   @db.Text
+  language    String?
+  turnIndex   Int
+  createdAt   DateTime  @default(now())
+
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@index([interviewId, turnIndex])
+}
+
+model McqQuestion {
+  id           String   @id @default(cuid())
+  category     String
+  difficulty   String
+  question     String   @db.Text
+  codeSnippet  String?  @db.Text
+  options      String[]
+  correctIndex Int
+  explanation  String   @db.Text
+  createdAt    DateTime @default(now())
+
+  @@index([category, difficulty])
+}
+
+model CodingProblem {
+  id              String           @id @default(cuid())
+  slug            String           @unique
+  title           String
+  difficulty      String
+  tags            String[]
+  description     String           @db.Text
+  constraints     String[]
+  hints           String[]         @default([])
+  starterCodeJson Json
+  testCasesJson   Json
+  createdAt       DateTime         @default(now())
+
+  submissions     CodeSubmission[]
+
+  @@index([difficulty])
+}
+
+model CodeSubmission {
+  id              String        @id @default(cuid())
+  userId          String
+  problemId       String
+  language        String
+  code            String        @db.Text
+  status          String
+  passedTests     Int
+  totalTests      Int
+  executionTimeMs Int
+  createdAt       DateTime      @default(now())
+
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem         CodingProblem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@index([userId, problemId, createdAt])
+  @@index([status])
+}
