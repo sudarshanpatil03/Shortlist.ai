@@ -33,7 +33,7 @@ function AuthShowcasePanel() {
       <div className="relative z-10">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
           <Terminal className="h-3.5 w-3.5" />
-          PrepForge AI Workspace
+          Shortlist.ai Workspace
         </div>
         <h2 className="mt-5 text-3xl font-bold tracking-tight text-white leading-tight">
           Built for engineers who prepare like it&apos;s{" "}

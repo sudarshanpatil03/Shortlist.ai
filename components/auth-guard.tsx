@@ -43,7 +43,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
                 Sign in required
               </h2>
               <p className="mt-1 text-xs text-zinc-400">
-                Sign in or create a free PrepForge AI account to access your
+                Sign in or create a free Shortlist.ai account to access your
                 saved scans, interviews, and coding submissions.
               </p>
             </div>

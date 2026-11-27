@@ -90,7 +90,7 @@ export default function HomePage() {
           >
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#27272A] bg-[#18181B]/90 px-3.5 py-1.5 text-xs font-medium text-zinc-300 shadow-sm">
               <Terminal className="h-3.5 w-3.5 text-[#10B981]" />
-              <span>PrepForge AI • Technical Placement Suite</span>
+              <span>Shortlist.ai • Technical Placement Suite</span>
               <Badge variant="emerald" className="ml-1">
                 v2.0
               </Badge>

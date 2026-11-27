@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PrepForge AI — Placement & Technical Interview Suite",
+  title: "Shortlist.ai — Placement & Technical Interview Suite",
   description:
     "Job-Specific ATS Matcher & Resume Roast, Live Video & Code AI Mock Interviewer, Multi-Language MCQ Arena, and Automated Coding Sandbox. Developed by Sudarshan.",
 };

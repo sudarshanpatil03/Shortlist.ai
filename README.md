@@ -1,4 +1,4 @@
-# PrepForge AI
+# Shortlist.ai
 
 An all-in-one technical placement and interview preparation suite built with Next.js 15, TypeScript, Prisma, and AI-assisted evaluation.
 
@@ -69,4 +69,4 @@ An all-in-one technical placement and interview preparation suite built with Nex
 ---
 
 Developed by **Sudarshan**  
-&copy; 2026 PrepForge AI &mdash; Sudarshan. All rights reserved.
+&copy; 2026 Shortlist.ai &mdash; Sudarshan. All rights reserved.

@@ -13,7 +13,7 @@ export function Footer() {
                 <Terminal className="h-4 w-4" />
               </div>
               <span className="text-sm font-bold tracking-tight text-white">
-                PrepForge AI
+                Shortlist.ai
               </span>
             </Link>
           </div>
@@ -74,7 +74,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#27272A] pt-6 text-xs text-zinc-500 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} PrepForge AI &mdash; Sudarshan. All
+            &copy; {new Date().getFullYear()} Shortlist.ai &mdash; Sudarshan. All
             rights reserved.
           </p>
           <p className="text-zinc-400">

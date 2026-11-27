@@ -658,7 +658,7 @@ export default function AtsRoastPage() {
                 <div className="flex items-center gap-2">
                   <Flame className="h-5 w-5 text-[#F43F5E]" />
                   <span className="font-bold text-white">
-                    PrepForge AI Scorecard
+                    Shortlist.ai Scorecard
                   </span>
                 </div>
                 <button
@@ -699,7 +699,7 @@ export default function AtsRoastPage() {
                   onClick={() =>
                     handleCopy(
                       "share-summary",
-                      `PrepForge AI ATS Scorecard (${jobTitle}): ${atsAnalysis.atsScore}/100 — ${atsAnalysis.verdict}. Missing keywords: ${atsAnalysis.missingKeywords.join(", ")}`
+                      `Shortlist.ai ATS Scorecard (${jobTitle}): ${atsAnalysis.atsScore}/100 — ${atsAnalysis.verdict}. Missing keywords: ${atsAnalysis.missingKeywords.join(", ")}`
                     )
                   }
                 >

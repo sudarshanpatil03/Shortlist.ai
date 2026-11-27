@@ -4,7 +4,7 @@ import { SEED_MCQS, SEED_CODING_PROBLEMS } from "../lib/presets";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding PrepForge AI production database...");
+  console.log("Seeding Shortlist.ai production database...");
 
   // 1. Seed Curated MCQs (idempotent refresh of curated catalog)
   await prisma.mcqQuestion.deleteMany({});

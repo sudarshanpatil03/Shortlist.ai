@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 
-export const SESSION_COOKIE_NAME = "prepforge_session";
+export const SESSION_COOKIE_NAME = "shortlist_session";
 const SESSION_TTL_DAYS = 7;
 
 export interface AuthUser {
@@ -19,7 +19,7 @@ export interface AuthUser {
 function getAuthSecret(): string {
   const secret = process.env.AUTH_SECRET?.trim();
   if (secret && secret.length >= 16) return secret;
-  return "prepforge_dev_fallback_secret_change_in_prod";
+  return "shortlist_dev_fallback_secret_change_in_prod";
 }
 
 export function hashPassword(password: string): string {

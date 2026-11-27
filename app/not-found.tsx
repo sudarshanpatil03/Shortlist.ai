@@ -16,7 +16,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-          The page you requested does not exist in PrepForge AI.
+          The page you requested does not exist in Shortlist.ai.
         </p>
         <div className="mt-6 flex justify-center">
           <Link href="/">

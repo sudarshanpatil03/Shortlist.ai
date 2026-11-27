@@ -79,7 +79,7 @@ export default function RegisterPage() {
               </span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              Create your personal PrepForge AI account to store resume versions,
+              Create your personal Shortlist.ai account to store resume versions,
               track ATS improvements, and benchmark every coding &amp; voice
               interview round.
             </p>
@@ -127,7 +127,7 @@ export default function RegisterPage() {
               Create Candidate Account
             </div>
             <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
-              Get started with PrepForge AI
+              Get started with Shortlist.ai
             </h1>
             <p className="mt-1.5 text-xs text-zinc-400">
               Set up your profile in seconds—your progress saves automatically.
